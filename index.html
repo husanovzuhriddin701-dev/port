@@ -33,7 +33,6 @@
     --radius:3px;
     --nav-bg:rgba(239,237,229,0.88);
     --surface:#15181F; --surface-text:#EFEDE5;
-    --hero-gradient-top:#F4F2EA;
     color-scheme:light;
   }
   :root[data-theme="dark"]{
@@ -44,7 +43,6 @@
     --hair:rgba(237,235,227,0.14); --hair-on-night:rgba(237,235,227,0.18);
     --nav-bg:rgba(20,23,30,0.88);
     --surface:#0A0C11;
-    --hero-gradient-top:#1B1F29;
     color-scheme:dark;
   }
 
@@ -164,44 +162,130 @@
   }
   .stack-chip svg{color:var(--gold);flex-shrink:0;}
 
-  .hero-visual{position:relative;height:460px;}
-  .horizon-frame{
-    position:relative;width:100%;height:100%;
-    border:1px solid var(--hair);border-radius:6px;
-    background:linear-gradient(180deg,var(--hero-gradient-top) 0%,var(--cream-2) 100%);
-    overflow:hidden; transition:background .3s ease;
+  /* ---------- HERO VISUAL ---------- */
+  .hero-visual{position:relative;}
+  .stage{
+    position:relative; display:flex; flex-direction:column; gap:18px;
+    min-height:500px; padding:22px;
+    border:1px solid var(--hair); border-radius:10px; overflow:hidden;
+    background:
+      radial-gradient(60% 45% at 50% 28%, rgba(185,128,61,0.16), transparent 70%),
+      var(--cream-2);
+    transition:background-color .3s ease, border-color .3s ease;
   }
-  .horizon-frame > svg.bg{position:absolute;inset:0;width:100%;height:100%;}
-  .horizon-frame .grad-stop{stop-color:var(--ink);}
-  .horizon-frame .ring-gold{stroke:var(--gold);}
-  .horizon-frame .ring-ink{stroke:var(--ink);}
-  .horizon-frame .sun-core{fill:var(--ink);}
-  .horizon-frame .horizon-line{stroke:var(--ink);}
+  .stage::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image:radial-gradient(var(--hair) 1px, transparent 1px);
+    background-size:20px 20px;
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);
+            mask-image:linear-gradient(180deg,#000,transparent 70%);
+  }
 
-  .orbit-system{
-    position:absolute; left:56%; top:36%;
-    width:300px; height:300px; transform:translate(-50%,-50%);
-    pointer-events:none;
+  /* orbita */
+  .orbit{position:relative; flex:1; min-height:240px;}
+  .orbit-core{
+    position:absolute; left:50%; top:50%;
+    width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%;
+    display:grid; place-items:center;
+    background:radial-gradient(circle at 35% 30%, #E8C79A, #B9803D 70%);
+    box-shadow:0 0 0 6px rgba(185,128,61,0.14), 0 0 40px rgba(185,128,61,0.35);
+    font:600 11px 'JetBrains Mono',monospace; color:#15181F;
   }
-  .orbit-path{fill:none;stroke:var(--ink);stroke-opacity:0.14;stroke-width:1;stroke-dasharray:2 5;}
-  .orbit-sun{fill:var(--gold);opacity:0.9;}
-  .orbit-planet.p1{fill:var(--gold);}
-  .orbit-planet.p2{fill:var(--gold-dim);opacity:0.9;}
-  .orbit-planet.p3{fill:var(--ink-soft);opacity:0.7;}
+  .orbit-core::after{
+    content:''; position:absolute; inset:-6px; border-radius:50%;
+    border:1px solid rgba(185,128,61,0.55); animation:ping 3.4s ease-out infinite;
+  }
+  @keyframes ping{from{transform:scale(1);opacity:.7;}to{transform:scale(2.6);opacity:0;}}
+  .ring{
+    position:absolute; left:50%; top:50%;
+    width:var(--d); height:var(--d);
+    margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+    border:1px dashed var(--hair); border-radius:50%;
+    animation:spin var(--t) linear infinite; animation-delay:var(--o,0s);
+  }
+  .ring-1{--d:104px; --t:16s; --o:-3s;}
+  .ring-2{--d:172px; --t:26s; --o:-11s; animation-direction:reverse;}
+  .ring-3{--d:224px; --t:38s; --o:-20s;}
+  .node{position:absolute; left:50%; top:0;}
+  .chip{
+    position:absolute; left:0; top:0; transform:translate(-50%,-50%);
+    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+    padding:5px 10px; border-radius:999px;
+    background:var(--cream); border:1px solid var(--hair);
+    font:500 11px 'JetBrains Mono',monospace; color:var(--ink-soft);
+    animation:unspin var(--t) linear infinite; animation-delay:var(--o,0s);
+  }
+  .ring-2 .chip{animation-direction:reverse;}
+  .chip i{width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes unspin{
+    from{transform:translate(-50%,-50%) rotate(0deg);}
+    to{transform:translate(-50%,-50%) rotate(-360deg);}
+  }
 
-  .code-float{
-    position:absolute; left:20px; right:20px; bottom:20px;
-    background:var(--surface); border-radius:4px; padding:16px 20px;
-    box-shadow:0 20px 40px -12px rgba(21,24,31,0.4);
-    overflow-x:auto;
+  /* kod muharriri */
+  .editor{
+    position:relative; z-index:1;
+    background:#0B0D12; color:#D8D4C8;
+    border:1px solid rgba(237,235,227,0.1); border-radius:8px; overflow:hidden;
+    box-shadow:0 24px 48px -16px rgba(10,12,17,0.55);
   }
-  .code-float .dots{display:flex;gap:6px;margin-bottom:12px;}
-  .code-float .dots span{width:8px;height:8px;border-radius:50%;background:rgba(239,237,229,0.25);}
-  .code-float pre{
-    font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.7;
-    color:#D8D4C8; white-space:pre;
+  .editor-bar{
+    display:flex; align-items:center; gap:14px; padding:10px 14px;
+    border-bottom:1px solid rgba(237,235,227,0.08);
+    font:500 11.5px 'JetBrains Mono',monospace; color:#8A8374;
   }
-  .code-float .k{color:#C9A06B;} .code-float .s{color:#8FAE9A;} .code-float .c{color:#8A8374;}
+  .lights{display:flex; gap:6px;}
+  .lights i{width:8px; height:8px; border-radius:50%; background:rgba(237,235,227,0.2);}
+  .editor-bar .file{color:#D8D4C8;}
+  .run-btn{
+    margin-left:auto; display:inline-flex; align-items:center; gap:7px;
+    font:600 11.5px 'JetBrains Mono',monospace; color:#15181F; background:#D2A876;
+    border:none; border-radius:4px; padding:5px 11px; cursor:pointer;
+    transition:background .2s ease, transform .2s ease, opacity .2s ease;
+  }
+  .run-btn:hover{background:#EFEDE5; transform:translateY(-1px);}
+  .run-btn:disabled{opacity:.55; cursor:default; transform:none; background:#D2A876;}
+  .editor-code{
+    padding:14px 0; overflow-x:auto; counter-reset:ln;
+    font:12px/1.75 'JetBrains Mono',monospace;
+  }
+  .line{white-space:pre; min-height:1.75em; padding-right:18px; counter-increment:ln;
+    animation:lineIn .45s ease both; animation-delay:calc(var(--i,0) * 80ms);}
+  .line:nth-child(2){--i:1;} .line:nth-child(3){--i:2;} .line:nth-child(4){--i:3;}
+  .line:nth-child(5){--i:4;} .line:nth-child(6){--i:5;} .line:nth-child(7){--i:6;}
+  @keyframes lineIn{from{opacity:0; transform:translateX(-4px);}to{opacity:1; transform:none;}}
+  .line::before{
+    content:counter(ln); display:inline-block; width:2ch; margin:0 16px 0 14px;
+    text-align:right; color:#4A4F5E; user-select:none;
+  }
+  .editor-code .k{color:#D2A876;}
+  .editor-code .f{color:#EDEBE3;}
+  .editor-code .s{color:#8FAE9A;}
+  .editor-code .b{color:#9DB7D5;}
+  .caret{
+    display:inline-block; width:7px; height:14px; margin-left:3px;
+    background:#D2A876; vertical-align:-2px; animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .editor-res{
+    display:flex; flex-direction:column; gap:10px; padding:11px 14px 12px;
+    border-top:1px solid rgba(237,235,227,0.08); background:rgba(237,235,227,0.03);
+    font:500 11.5px 'JetBrains Mono',monospace; color:#8A8374;
+  }
+  .res-head{display:flex; align-items:center; gap:12px;}
+  .res-head .st{display:inline-flex; align-items:center; gap:7px; color:#8A8374;}
+  .res-head .st::before{content:''; width:7px; height:7px; border-radius:50%; background:#5A5F6E;}
+  .res-head[data-state="wait"] .st{color:#D2A876;}
+  .res-head[data-state="wait"] .st::before{background:#D2A876; box-shadow:0 0 0 3px rgba(210,168,118,0.2);}
+  .res-head[data-state="ok"] .st{color:#8FAE9A;}
+  .res-head[data-state="ok"] .st::before{background:#4F9A6B; box-shadow:0 0 0 3px rgba(79,154,107,0.2);}
+  .res-head .ms{margin-left:auto;}
+  .res-body{
+    margin:0; min-height:calc(4 * 1.7em); font:12px/1.7 'JetBrains Mono',monospace;
+    color:#D8D4C8; white-space:pre; overflow-x:auto;
+  }
+  .res-body .s{color:#8FAE9A;} .res-body .b{color:#9DB7D5;}
 
   /* ---------- SECTION SHELL ---------- */
   .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:24px;flex-wrap:wrap;}
@@ -262,6 +346,13 @@
   }
   :root[data-theme="dark"] .badge-new{color:#14171E;}
   .projects-more{margin-top:36px;}
+  .email-row{display:flex; align-items:center; flex-wrap:wrap; gap:14px;}
+  .copy-btn{
+    font:500 12px 'JetBrains Mono',monospace; color:var(--gold-dim); background:transparent;
+    border:1px solid var(--hair-on-night); border-radius:var(--radius); padding:8px 14px; cursor:pointer;
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .copy-btn:hover{border-color:var(--gold-dim); color:#EFEDE5;}
 
   /* ---------- CONTACT ---------- */
   .contact-section{
@@ -340,8 +431,11 @@
     nav.links a{padding:14px 0;border-bottom:1px solid var(--hair);}
     nav.links a::after{display:none;}
     .hero-grid{grid-template-columns:1fr;}
-    .hero-visual{height:380px;order:-1;}
-    .orbit-system{width:200px;height:200px;left:62%;top:34%;}
+    .hero-visual{order:-1;}
+    .stage{min-height:0;padding:16px;}
+    .orbit{min-height:222px;}
+    .ring-1{--d:84px;} .ring-2{--d:140px;} .ring-3{--d:196px;}
+    .editor-code{font-size:11px;}
     .about-grid{grid-template-columns:1fr;gap:40px;}
     .skill-row{grid-template-columns:1fr;gap:12px;}
     .project{grid-template-columns:48px 1fr;gap:18px;}
@@ -354,6 +448,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *{transition:none !important;}
+    .ring,.chip,.caret,.line,.orbit-core::after{animation:none !important;}
   }
 </style>
 </head>
@@ -430,45 +525,42 @@
             <span class="stack-chip"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-chat"/></svg>aiogram</span>
           </div>
         </div>
+
         <div class="hero-visual">
-          <div class="horizon-frame">
-            <svg class="bg" viewBox="0 0 500 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-              <defs>
-                <radialGradient id="sunGrad" cx="50%" cy="100%" r="75%">
-                  <stop class="grad-stop" offset="0%" stop-opacity="1"/>
-                  <stop class="grad-stop" offset="100%" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <circle cx="250" cy="440" r="260" fill="url(#sunGrad)" opacity="0.06"/>
-              <circle class="ring-gold" cx="250" cy="440" r="205" fill="none" stroke-opacity="0.5" stroke-width="1"/>
-              <circle class="ring-ink" cx="250" cy="440" r="150" fill="none" stroke-opacity="0.16" stroke-width="1"/>
-              <circle class="sun-core" cx="250" cy="440" r="95"/>
-              <line class="horizon-line" x1="0" y1="330" x2="500" y2="330" stroke-opacity="0.1" stroke-width="1"/>
-            </svg>
+          <div class="stage">
 
-            <div class="orbit-system" aria-hidden="true">
-              <svg viewBox="0 0 200 200" width="100%" height="100%">
-                <circle class="orbit-path" cx="100" cy="100" r="88"/>
-                <circle class="orbit-path" cx="100" cy="100" r="60"/>
-                <circle class="orbit-path" cx="100" cy="100" r="34"/>
-                <circle class="orbit-sun" cx="100" cy="100" r="7"/>
-                <circle class="orbit-planet p1" cx="188" cy="100" r="4"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="16s" repeatCount="indefinite"/></circle>
-                <circle class="orbit-planet p2" cx="40" cy="100" r="5.5"><animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="10s" repeatCount="indefinite"/></circle>
-                <circle class="orbit-planet p3" cx="134" cy="100" r="3"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="6.5s" repeatCount="indefinite"/></circle>
-              </svg>
+            <div class="orbit" aria-hidden="true">
+              <div class="orbit-core">API</div>
+              <div class="ring ring-1"><div class="node"><span class="chip"><i></i>Python</span></div></div>
+              <div class="ring ring-2"><div class="node"><span class="chip"><i></i>FastAPI</span></div></div>
+              <div class="ring ring-3"><div class="node"><span class="chip"><i></i>PostgreSQL</span></div></div>
             </div>
 
-            <div class="code-float">
-              <div class="dots"><span></span><span></span><span></span></div>
-<pre><span class="c"># main.py</span>
-<span class="k">from</span> fastapi <span class="k">import</span> FastAPI
-
-app = FastAPI()
-
-<span class="k">@app.get</span>(<span class="s">"/developer"</span>)
-<span class="k">async def</span> developer():
-    <span class="k">return</span> {<span class="s">"name"</span>: <span class="s">"Zuhriddin"</span>, <span class="s">"open_to_work"</span>: <span class="k">True</span>}</pre>
+            <div class="editor">
+              <div class="editor-bar">
+                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="file">main.py</span>
+                <button type="button" class="run-btn" id="runBtn" aria-label="So'rovni yuborish"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>Run</button>
+              </div>
+              <div class="editor-code" role="img" aria-label="FastAPI endpoint kodi: /developer manzili ismni va ishga ochiqlik holatini qaytaradi">
+                <div class="line"><span class="k">from</span> <span class="f">fastapi</span> <span class="k">import</span> <span class="f">FastAPI</span></div>
+                <div class="line"></div>
+                <div class="line"><span class="f">app</span> = <span class="f">FastAPI</span>()</div>
+                <div class="line"></div>
+                <div class="line"><span class="k">@app.get</span>(<span class="s">"/developer"</span>)</div>
+                <div class="line"><span class="k">async def</span> <span class="f">developer</span>():</div>
+                <div class="line">    <span class="k">return</span> {<span class="s">"name"</span>: <span class="s">"Zuhriddin"</span>, <span class="s">"open_to_work"</span>: <span class="b">True</span>}<span class="caret"></span></div>
+              </div>
+              <div class="editor-res" aria-live="polite">
+                <div class="res-head" id="resHead" data-state="idle">
+                  <span class="st" id="resStatus">tayyor</span>
+                  <span>GET /developer</span>
+                  <span class="ms" id="resMs">— ms</span>
+                </div>
+                <pre class="res-body" id="resBody"></pre>
+              </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -640,7 +732,10 @@ app = FastAPI()
         <div>
           <h2 class="section-title">Bog'lanish</h2>
           <p class="contact-lead">Loyiha, hamkorlik yoki savolingiz bo'lsa, yozing. Odatda tez orada javob beraman.</p>
-          <a href="mailto:zuhi4eek@gmail.com" class="contact-email">zuhi4eek@gmail.com</a>
+          <div class="email-row">
+            <a href="mailto:zuhi4eek@gmail.com" class="contact-email">zuhi4eek@gmail.com</a>
+            <button type="button" class="copy-btn" id="copyEmail">Nusxalash</button>
+          </div>
 
           <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
             <div class="form-row">
@@ -747,11 +842,6 @@ app = FastAPI()
       if(s) io.observe(s);
     });
   }
-
-  // Harakat kamaytirilgan bo'lsa orbita animatsiyasini o'chirish
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.querySelectorAll('animateTransform').forEach(function(n){ n.remove(); });
-  }
 })();
 </script>
 
@@ -799,6 +889,71 @@ app = FastAPI()
       submitBtn.disabled = false;
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Demo so'rov: Run tugmasi
+  var btn = document.getElementById('runBtn');
+  var head = document.getElementById('resHead');
+  var st = document.getElementById('resStatus');
+  var msEl = document.getElementById('resMs');
+  var body = document.getElementById('resBody');
+  if(btn && head && body){
+    var json = '{\n  "name": "Zuhriddin",\n  "open_to_work": true\n}';
+    var busy = false;
+    function paint(){
+      body.innerHTML = json
+        .replace(/("[a-z_]+")(:)/g, '<span class="s">$1</span>$2')
+        .replace(/"Zuhriddin"/, '<span class="s">"Zuhriddin"</span>')
+        .replace(/true/, '<span class="b">true</span>');
+    }
+    function finish(){ paint(); busy = false; btn.disabled = false; }
+    function run(){
+      if(busy) return;
+      busy = true; btn.disabled = true;
+      head.setAttribute('data-state','wait');
+      st.textContent = 'yuborilmoqda'; msEl.textContent = '— ms'; body.textContent = '';
+      var delay = reduce ? 0 : 450;
+      setTimeout(function(){
+        head.setAttribute('data-state','ok');
+        st.textContent = '200 OK';
+        msEl.textContent = (9 + Math.floor(Math.random()*9)) + ' ms';
+        if(reduce){ finish(); return; }
+        var i = 0;
+        (function type(){
+          i += 2; body.textContent = json.slice(0, i);
+          if(i < json.length){ setTimeout(type, 22); } else { finish(); }
+        })();
+      }, delay);
+    }
+    btn.addEventListener('click', run);
+    var ed = document.querySelector('.editor');
+    if('IntersectionObserver' in window && ed){
+      var once = new IntersectionObserver(function(en){
+        if(en[0].isIntersecting){ once.disconnect(); setTimeout(run, reduce ? 0 : 900); }
+      }, {threshold:0.5});
+      once.observe(ed);
+    } else { run(); }
+  }
+
+  // Emailni nusxalash
+  var cp = document.getElementById('copyEmail');
+  if(cp){
+    cp.addEventListener('click', function(){
+      var mail = 'zuhi4eek@gmail.com';
+      function done(){ cp.textContent = 'Nusxalandi'; setTimeout(function(){ cp.textContent = 'Nusxalash'; }, 1800); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(mail).then(done, function(){});
+      } else {
+        var t = document.createElement('textarea'); t.value = mail; document.body.appendChild(t);
+        t.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(t);
+      }
+    });
+  }
 })();
 </script>
 
